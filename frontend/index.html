@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSTforU Anomaly Detection</title>
+    <link rel="stylesheet" href="/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+    
+    <div class="container">
+        <header>
+            <h1>HSTforU</h1>
+            <p>Video Anomaly Detection using Hierarchical Spatio-Temporal Transformer</p>
+        </header>
+
+        <div class="glass-panel main-panel">
+            <div class="upload-section" id="upload-section">
+                <div class="upload-dual">
+                    <div class="upload-box">
+                        <p>Camera A View</p>
+                        <input type="file" id="video-upload-1" accept="video/*" hidden>
+                        <button id="upload-btn-1" class="primary-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            Upload Cam A
+                        </button>
+                    </div>
+                    <div class="upload-box">
+                        <p>Camera B View</p>
+                        <input type="file" id="video-upload-2" accept="video/*" hidden>
+                        <button id="upload-btn-2" class="primary-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            Upload Cam B
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="crop-section hidden" id="crop-section">
+                <h3>Multi-Camera Synchronization Ready</h3>
+                <p class="subtitle">Processing two collision views simultaneously</p>
+                <div class="dual-video-container" id="crop-container">
+                    <video id="preview-video-1" controls></video>
+                    <video id="preview-video-2" controls></video>
+                </div>
+                <div class="controls">
+                    <button id="process-btn" class="primary-btn">Begin Global Tracking & Anomaly Synthesis</button>
+                </div>
+            </div>
+            
+            <div class="results-section hidden" id="results-section">
+                <div class="dual-video-container">
+                    <div style="position:relative">
+                        <video id="video-player-1" controls autoplay muted></video>
+                        <canvas id="overlay-1" class="track-canvas"></canvas>
+                    </div>
+                    <div style="position:relative">
+                        <video id="video-player-2" controls autoplay muted></video>
+                        <canvas id="overlay-2" class="track-canvas"></canvas>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="anomaly-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="loading-overlay hidden" id="loading-overlay">
+                <div class="spinner"></div>
+                <p id="loading-text">Processing Video with HSTforU Model...</p>
+            </div>
+        </div>
+    </div>
+    <script src="/script.js"></script>
+</body>
+</html>

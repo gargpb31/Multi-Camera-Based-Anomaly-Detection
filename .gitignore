@@ -1,0 +1,8 @@
+venv/
+ckpt.pth
+*.pt
+__pycache__/
+.DS_Store
+uploads/
+.idea/
+.vscode/
